@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* Colours come from src/config/palettes.ts. Sizes and shapes are set here. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-ink: var(--c-ink);
+  --color-lift: var(--c-lift);
+  --color-mid: var(--c-mid);
+  --color-calm: var(--c-calm);
+  --color-mist: var(--c-mist);
+  --color-breeze: var(--c-breeze);
+  --color-bubble: var(--c-bubble);
+  --font-sans: var(--font-body), Verdana, sans-serif;
+  --font-wide: var(--font-heat), "Arial Narrow", sans-serif;
+}
+
+@theme {
+  /* Where the row of links gives way to the Menu button. */
+  --breakpoint-nav: 53.8125rem;
+  --ease-calm: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --radius-button: 14px;
+  --radius-card: 28px;
+
+  /* Page edges, the space between columns, and the space between sections. */
+  --spacing-gutter: clamp(20px, 4.4vw, 64px);
+  --spacing-column: clamp(32px, 5vw, 76px);
+  --spacing-gap: clamp(72px, 10vw, 152px);
+  --spacing-rest: clamp(28px, 3vw, 44px);
+
+  /* Headings. Their width and weight come from the temperature, in src/lib/heat.ts. */
+  --text-closing: clamp(50px, 7.6vw, 124px);
+  --text-closing--line-height: 1;
+  --text-closing--letter-spacing: -0.032em;
+  --text-section: clamp(42px, 6.3vw, 100px);
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.032em;
+  --text-side: clamp(42px, 5.6vw, 88px);
+  --text-side--line-height: 1;
+  --text-side--letter-spacing: -0.032em;
+  --text-small-side: clamp(38px, 4.4vw, 70px);
+  --text-small-side--line-height: 1;
+  --text-small-side--letter-spacing: -0.032em;
+  --text-group: clamp(36px, 4vw, 60px);
+  --text-group--line-height: 1;
+  --text-group--letter-spacing: -0.032em;
+  --text-answer: clamp(30px, 3.2vw, 50px);
+  --text-answer--line-height: 1.06;
+  --text-answer--letter-spacing: -0.03em;
+  --text-title: clamp(23px, 2vw, 30px);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.02em;
+
+  /* Numbers. */
+  --text-reading: clamp(64px, 7.4vw, 118px);
+  --text-reading--line-height: 0.95;
+  --text-reading--letter-spacing: -0.045em;
+  --text-figure: clamp(30px, 2.9vw, 44px);
+  --text-figure--line-height: 1.1;
+  --text-figure--letter-spacing: -0.03em;
+
+  /* Reading text. */
+  --text-lead: clamp(19px, 1.6vw, 23px);
+  --text-lead--line-height: 1.45;
+  --text-body: 19px;
+  --text-body--line-height: 1.5;
+  --text-small: 18px;
+  --text-small--line-height: 1.45;
+  --text-fine: 17px;
+  --text-fine--line-height: 1.5;
+}
+
+:root {
+  /* The right edge also holds the scale. */
+  --edge: calc(var(--spacing-gutter) + 84px);
+}
+@media (width < 53.8125rem) {
+  :root {
+    --edge: 52px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--c-at74);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-wide);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+    text-align: left;
+  }
+  /* A dark ring with a white halo, so it shows at every temperature. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #ffffff;
+  }
+  .on-ink :focus-visible {
+    outline-color: #ffffff;
+    box-shadow: none;
+  }
+}
+
+/* The main button, and the white one for dark panels. */
+@utility go {
+  display: inline-block;
+  border-radius: var(--radius-button);
+  background: var(--color-ink);
+  color: #ffffff;
+  padding: 18px 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 250ms;
+  &:hover {
+    background: var(--color-lift);
+  }
+}
+@utility go-white {
+  display: inline-block;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: var(--color-ink);
+  padding: 18px 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 250ms;
+  &:hover {
+    background: var(--color-breeze);
+  }
+  &:disabled {
+    background: var(--color-mist);
+  }
+}
+
+@utility link {
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* A small choice among several. */
+@utility chip {
+  min-height: 48px;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  padding: 9px 15px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  transition:
+    background-color 250ms,
+    color 250ms;
+  &:hover {
+    background: rgb(255 255 255 / 0.45);
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 7px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  padding: 12px 16px;
+  font-weight: 400;
+}
+
+/* Sliders wear the same marks as the scale down the side of the page. */
+.slider {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0 2px,
+      transparent 2px calc((100% - 2px) / 30)
+    )
+    0 50% / 100% 16px no-repeat;
+}
+.slider:active {
+  cursor: grabbing;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-ink);
+}
+.slider::-moz-range-thumb {
+  width: 22px;
+  height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-ink);
+}
+
+/* The scale: five small marks to a degree. --degrees is set by src/components/layout/rail.tsx. */
+.scale {
+  --small: linear-gradient(var(--color-ink) 2px, transparent 2px) right top / 14px
+    calc((100% - 2px) / (var(--degrees) * 5)) repeat-y;
+  background:
+    var(--small),
+    linear-gradient(var(--color-ink) 2px, transparent 2px) right top / 32px
+      calc((100% - 2px) / var(--degrees)) repeat-y;
+}
+@media (width < 53.8125rem) {
+  .scale {
+    background: linear-gradient(var(--color-ink) 2px, transparent 2px) right top / 9px
+      calc((100% - 2px) / (var(--degrees) * 5)) repeat-y;
+  }
+}
+
+/* What follows the dial on the home page does so half a second behind the hand. */
+.cooling {
+  transition: opacity 500ms linear;
+}
+.swelling {
+  transition:
+    font-stretch 500ms var(--ease-calm),
+    font-weight 500ms;
+}
+.first-photo {
+  height: clamp(844px, 66vw, 1040px);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+/* On a phone the cool photo stops above the sleeper's face, so the words stay clear of it. */
+@media (width < 53.8125rem) {
+  .first-photo-cool {
+    height: 600px;
+    object-position: 68.5% 0 !important;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cooling,
+  .swelling {
+    transition: none;
+  }
+}
+
+/* Until the motion script takes over, elements that will animate stay hidden.
+   The class is only added when scripts run and the visitor allows motion. */
+html.motion [data-m]:not([data-m="swell"]) {
+  visibility: hidden;
+}
+
+/* The page stays put behind the open menu. */
+html:has(dialog.menu[open]) {
+  overflow: hidden;
+}
+dialog.menu {
+  max-width: none;
+  max-height: none;
+}
+dialog.menu::backdrop {
+  background: var(--color-ink);
+}
